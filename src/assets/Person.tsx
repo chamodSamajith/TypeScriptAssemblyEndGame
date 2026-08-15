@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-export interface Person {
+interface Props {
     name: string;
     age: number;
     isMarried: boolean;
 }
 
-export const Person = (props: Person) => {
+export const Person = (props: Props) => {
 
     const [isShowInfo, setShowInfo] = useState<boolean | null | string>(false);
     const [personBio, setPersonBio] = useState<string | null>(null);
