@@ -1,7 +1,6 @@
-import { useState,useContext } from "react";
-import {UserContext} from "../UserContextProvider";
+import { useState } from "react";
 
-enum Countries {
+export enum Countries {
     Australia = "AUS",
     America = "USA"
 }
@@ -25,8 +24,6 @@ export const Person = (props: Props) => {
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setPersonBio(event.target.value);
     }
-
-    //const {users, addUsers} = useContext(UserContext);
 
     return (
         <div>

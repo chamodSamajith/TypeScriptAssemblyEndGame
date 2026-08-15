@@ -34,9 +34,9 @@ export const UserProvider = (props: Props) => {
         setUsers([{ name: "Chamo", age: 22, isMarried: false }]);
     }, []);
 
-    const addUser = (user: User) => null;
-    const updateUser = (id: string) => null;
-    const deleteUser = (id: string) => null; 
+    const addUser = (_user: User) => null;
+    const updateUser = (_id: string) => null;
+    const deleteUser = (_id: string) => null;
 
     return (
         <UserContext.Provider value={{ users, addUser, updateUser, deleteUser }}>
