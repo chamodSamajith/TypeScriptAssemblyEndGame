@@ -12,10 +12,10 @@ export const Person = (props: Person) => {
     const [personBio, setPersonBio] = useState<string | null>(null);
 
     const toggleInfo = () => {
-        setShowInfo((prev) =>! prev);
+        setShowInfo((prev) => !prev);
     }
 
-    const handleChange = (event : React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setPersonBio(event.target.value);
     }
 
@@ -26,12 +26,13 @@ export const Person = (props: Person) => {
                     <p>Name: {props.name}</p>
                     <p>Age: {props.age}</p>
                     <p>This person is  {props.isMarried ? "Married" : "Not Married"}</p>
+                    <p> {props.name} BIO : {personBio == null ? "No Bio Available" : personBio}</p>
+                    <input onChange={handleChange}></input>
                 </>
             )}
 
             <button onClick={toggleInfo}> Toglle Info</button>
-            <p> {props.name} BIO : {personBio == null ? "No Bio Available" : personBio}</p>
-            <input onChange={handleChange}></input>
+
         </div>
     );
 }
