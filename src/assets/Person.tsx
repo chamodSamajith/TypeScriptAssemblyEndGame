@@ -1,10 +1,16 @@
 import { useState,useContext } from "react";
 import {UserContext} from "../UserContextProvider";
 
+enum Countries {
+    Australia = "AUS",
+    America = "USA"
+}
+
 interface Props {
     name: string;
     age: number;
     isMarried: boolean;
+    country : Countries; 
 }
 
 export const Person = (props: Props) => {
