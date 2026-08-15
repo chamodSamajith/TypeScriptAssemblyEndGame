@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState,useContext } from "react";
+import {UserContext} from "../UserContextProvider";
 
 interface Props {
     name: string;
@@ -18,6 +19,8 @@ export const Person = (props: Props) => {
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setPersonBio(event.target.value);
     }
+
+    //const {users, addUsers} = useContext(UserContext);
 
     return (
         <div>
