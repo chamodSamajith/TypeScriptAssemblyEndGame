@@ -16,7 +16,7 @@ function App() {
         </Routes>
       </ErrorBoundary>
     </Layout>
-  )
+)
 }
 
 export default App

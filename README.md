@@ -14,16 +14,26 @@ cp .env.example .env
 
 ## Running
 
-This app needs **two servers** running at once, in two terminals:
+This app needs **two servers** running at once, in two separate terminals. Start the
+API server first, then the dev server:
 
 ```bash
-npm run dev   # Vite dev server (the React app), http://localhost:5173
+# terminal 1
 npm run api   # json-server (the local watchlist store), http://localhost:4000
+
+# terminal 2
+npm run dev   # Vite dev server (the React app), http://localhost:5173
 ```
 
 The app reads and writes your saved watchlist against `npm run api` (via
 `VITE_API_URL`), and searches/looks up movies directly against the real OMDb API (via
 `VITE_OMDB_API_KEY`).
+
+Order isn't strictly required — Vite will start fine either way — but if `npm run api`
+isn't running (or hasn't started yet) when you open the Watchlist page, any watchlist
+read/write will fail with a connection-refused `ApiError`, since there's no
+localStorage or in-memory fallback. Starting the API first avoids that. You can check
+whether it's already running with `lsof -iTCP:4000 -sTCP:LISTEN`.
 
 ## Environment variables
 
@@ -31,6 +41,57 @@ The app reads and writes your saved watchlist against `npm run api` (via
 |---|---|
 | `VITE_OMDB_API_KEY` | Your OMDb API key — required for search and the movie detail page. |
 | `VITE_API_URL` | Base URL of the local json-server watchlist store. Defaults to `http://localhost:4000` in `.env.example`. |
+
+## Architecture
+
+Two servers run side by side in dev — there's no shared backend beyond that:
+
+```
+Browser (Vite dev server :5173)
+  React Router pages (Search / Watchlist / Movie Detail)
+        │
+        ├─► OMDb API (external, read-only "search movies")
+        │        via axios → Zod-validated → mapped to internal types
+        │
+        └─► json-server (:4000, "npm run api")  ← watchlist data lives here
+                 reads/writes db.json on disk
+```
+
+- **React 19** — UI components/pages (`src/pages`, `src/components`).
+- **react-router-dom** — client-side routing between Search / Watchlist / Movie Detail pages.
+- **@tanstack/react-query** — server-state cache/sync layer. `useWatchlist.ts` defines
+  the queries (via a shared `watchlistKeys` object), `useWatchlistMutations.ts` defines
+  add/update/remove mutations. Every mutation invalidates the relevant query key in
+  `onSuccess`, so the list refetches from json-server automatically — no manual state
+  syncing.
+- **axios** — the actual HTTP client, but only ever called from `src/api/client.ts`'s
+  `request<T>()` wrapper, which converts any `AxiosError` into a typed `ApiError`.
+  Nothing else in the app calls axios directly.
+- **zod** — validates/parses external OMDb API responses at the boundary
+  (`src/api/omdb.ts`) before they become app types, so an unexpected OMDb response
+  shape can't silently corrupt app state.
+- **json-server** — a zero-code fake REST API that treats `db.json` as its database:
+  `GET/POST/PATCH/DELETE /watchlist` map directly to reading/writing that file.
+- **bootstrap** — CSS styling only.
+- **vitest + @testing-library** — unit/component tests.
+
+### Why watchlist edits survive a restart
+
+Watchlist data (including per-item fields like notes/rating) isn't kept in React
+state or `localStorage` — it's persisted server-side. Editing a row does:
+
+1. The edit form calls a mutation hook (e.g. `useUpdateWatchlistItem`) →
+   `updateWatchlistItem(id, patch)` in `src/api/watchlist.ts`.
+2. That sends `PATCH http://localhost:4000/watchlist/{id}` through `request()`.
+3. `json-server` updates the matching record and **writes it straight to `db.json`
+   on disk**.
+
+So the write path is: **edit → axios PATCH → json-server → `db.json` file**. Stopping
+`npm run dev` only kills the React app, which holds no watchlist data itself.
+Restarting `npm run api` just re-reads the same `db.json`, so your edits are still
+there. TanStack Query's in-memory cache is cleared on every page refresh, but that's
+harmless — it just refetches from json-server, which reflects `db.json`. The only way
+to actually lose watchlist data is to edit or delete `db.json` directly.
 
 ## Other scripts
 
