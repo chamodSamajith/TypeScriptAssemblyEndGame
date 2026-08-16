@@ -1,13 +1,21 @@
-import { Person, Countries } from './assets/Person'
-import { UserProvider } from './UserContextProvider'
+import { Routes, Route } from 'react-router-dom'
+import { Layout } from '@/components/Layout'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
+import { SearchPage } from '@/pages/SearchPage'
+import { MovieDetailPage } from '@/pages/MovieDetailPage'
+import { WatchlistPage } from '@/pages/WatchlistPage'
 
 function App() {
-
   return (
-    <UserProvider>
-      <Person name={"Chamod"} age={30} isMarried={false} country={Countries.Australia}/>{""}
-      <Person name={"Samajith"} age={2} isMarried={true} country={Countries.America}/>{""}
-    </UserProvider>
+    <Layout>
+      <ErrorBoundary>
+        <Routes>
+          <Route path="/" element={<SearchPage />} />
+          <Route path="/movie/:imdbID" element={<MovieDetailPage />} />
+          <Route path="/watchlist" element={<WatchlistPage />} />
+        </Routes>
+      </ErrorBoundary>
+    </Layout>
   )
 }
 
