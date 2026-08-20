@@ -10,7 +10,7 @@ interface EditDraft {
 
 // Hand-rolled validation (no form library) — returns a list of error
 // messages instead of throwing, so the form can show them all at once.
-function validateEdit(draft: EditDraft): string[] {
+const validateEdit = (draft: EditDraft): string[] => {
   const errors: string[] = []
 
   if (draft.rating !== '') {
@@ -33,7 +33,7 @@ interface WatchlistRowEditFormProps {
   onCancel: () => void
 }
 
-export function WatchlistRowEditForm({ item, onSave, onCancel }: WatchlistRowEditFormProps) {
+export const WatchlistRowEditForm = ({ item, onSave, onCancel }: WatchlistRowEditFormProps) => {
   const [draft, setDraft] = useState<EditDraft>({
     status: item.status,
     rating: item.rating?.toString() ?? '',
@@ -41,7 +41,7 @@ export function WatchlistRowEditForm({ item, onSave, onCancel }: WatchlistRowEdi
   })
   const [errors, setErrors] = useState<string[]>([])
 
-  function handleSubmit(e: FormEvent) {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     const validationErrors = validateEdit(draft)
     if (validationErrors.length > 0) {
@@ -55,7 +55,7 @@ export function WatchlistRowEditForm({ item, onSave, onCancel }: WatchlistRowEdi
     })
   }
 
-  function handleStatusChange(e: ChangeEvent<HTMLSelectElement>) {
+  const handleStatusChange = (e: ChangeEvent<HTMLSelectElement>) => {
     setDraft((d) => ({ ...d, status: e.target.value as WatchStatus }))
   }
 

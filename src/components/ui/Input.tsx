@@ -8,14 +8,14 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 // Default prop (`type = 'text'`) via destructuring, plus a typed DOM event
 // (`ChangeEvent<HTMLInputElement>`) instead of letting the handler's
 // argument type fall back to `any`.
-export function Input({
+export const Input = ({
   label,
   onValueChange,
   id,
   type = 'text',
   ...rest
-}: InputProps) {
-  function handleChange(e: ChangeEvent<HTMLInputElement>) {
+}: InputProps) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     onValueChange(e.target.value)
   }
 

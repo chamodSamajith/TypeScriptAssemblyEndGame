@@ -8,7 +8,7 @@ interface WatchlistRowProps {
   item: WatchlistItem
 }
 
-export function WatchlistRow({ item }: WatchlistRowProps) {
+export const WatchlistRow = ({ item }: WatchlistRowProps) => {
   const [isEditing, setIsEditing] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
 

@@ -9,7 +9,7 @@ import { WatchlistRow } from '@/components/WatchlistRow'
 import { Select } from '@/components/ui/Select'
 import { FiltersProvider, useFilters, type SortBy } from '@/context/FiltersContext'
 
-function applyFiltersAndSort(items: WatchlistItem[], statusFilter: string, sortBy: string) {
+const applyFiltersAndSort = (items: WatchlistItem[], statusFilter: string, sortBy: string) => {
   const filtered =
     statusFilter === 'all' ? items : items.filter((item) => item.status === statusFilter)
 
@@ -20,7 +20,7 @@ function applyFiltersAndSort(items: WatchlistItem[], statusFilter: string, sortB
   })
 }
 
-function WatchlistContent() {
+const WatchlistContent = () => {
   const { data: items, isLoading, isError } = useWatchlist()
   const { state, dispatch } = useFilters()
 
@@ -89,7 +89,7 @@ function WatchlistContent() {
   )
 }
 
-export function WatchlistPage() {
+export const WatchlistPage = () => {
   return (
     <FiltersProvider>
       <WatchlistContent />

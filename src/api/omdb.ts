@@ -46,13 +46,13 @@ type OmdbDetail = z.infer<typeof omdbDetailSchema>
 // `Response: "False"` and an `Error` message in the body instead of a
 // non-2xx status. A custom type guard (`x is Y`) narrows the union down to
 // that error shape so callers get real type safety instead of an `any`.
-function isOmdbError(
+const isOmdbError = (
   data: { Response: string; Error?: string },
-): data is { Response: 'False'; Error: string } {
+): data is { Response: 'False'; Error: string } => {
   return data.Response === 'False'
 }
 
-function mapSearchItemToMovie(item: OmdbSearchItem): Movie {
+const mapSearchItemToMovie = (item: OmdbSearchItem): Movie => {
   return {
     imdbID: item.imdbID,
     title: item.Title,
@@ -61,11 +61,11 @@ function mapSearchItemToMovie(item: OmdbSearchItem): Movie {
   }
 }
 
-export function mapOmdbToMovie(item: OmdbSearchItem): Movie {
+export const mapOmdbToMovie = (item: OmdbSearchItem): Movie => {
   return mapSearchItemToMovie(item)
 }
 
-function mapDetailToMovieDetail(detail: OmdbDetail): MovieDetail {
+const mapDetailToMovieDetail = (detail: OmdbDetail): MovieDetail => {
   return {
     ...mapSearchItemToMovie(detail),
     plot: detail.Plot,
@@ -75,10 +75,10 @@ function mapDetailToMovieDetail(detail: OmdbDetail): MovieDetail {
   }
 }
 
-export async function searchMovies(
+export const searchMovies = async (
   query: string,
   page = 1,
-): Promise<Movie[]> {
+): Promise<Movie[]> => {
   const raw = await request<unknown>(BASE_URL, {
     params: { apikey: API_KEY, s: query, page },
   })
@@ -91,7 +91,7 @@ export async function searchMovies(
   return (data.Search ?? []).map(mapSearchItemToMovie)
 }
 
-export async function getMovieDetail(imdbID: string): Promise<MovieDetail> {
+export const getMovieDetail = async (imdbID: string): Promise<MovieDetail> => {
   const raw = await request<unknown>(BASE_URL, {
     params: { apikey: API_KEY, i: imdbID },
   })

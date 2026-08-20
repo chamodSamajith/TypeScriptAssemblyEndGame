@@ -16,14 +16,14 @@ interface ListProps<T> {
   itemWrapperClassName?: string
 }
 
-export function List<T>({
+export const List = <T,>({
   items,
   renderItem,
   keyExtractor,
   emptyMessage,
   className = 'row row-cols-2 row-cols-md-4 g-3',
   itemWrapperClassName,
-}: ListProps<T>) {
+}: ListProps<T>) => {
   if (items.length === 0) {
     return <EmptyState message={emptyMessage} />
   }

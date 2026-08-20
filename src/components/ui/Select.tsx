@@ -8,8 +8,8 @@ interface SelectProps {
   children: ReactNode
 }
 
-export function Select({ label, id, value, onValueChange, children }: SelectProps) {
-  function handleChange(e: ChangeEvent<HTMLSelectElement>) {
+export const Select = ({ label, id, value, onValueChange, children }: SelectProps) => {
+  const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     onValueChange(e.target.value)
   }
 

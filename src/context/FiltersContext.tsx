@@ -20,7 +20,7 @@ const initialState: FiltersState = {
   sortBy: 'title',
 }
 
-function filtersReducer(state: FiltersState, action: FiltersAction): FiltersState {
+const filtersReducer = (state: FiltersState, action: FiltersAction): FiltersState => {
   switch (action.type) {
     case 'SET_STATUS_FILTER':
       return { ...state, statusFilter: action.payload }
@@ -44,7 +44,7 @@ interface FiltersContextValue {
 
 const FiltersContext = createContext<FiltersContextValue | undefined>(undefined)
 
-export function FiltersProvider({ children }: { children: ReactNode }) {
+export const FiltersProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(filtersReducer, initialState)
   return (
     <FiltersContext.Provider value={{ state, dispatch }}>
@@ -59,7 +59,7 @@ export function FiltersProvider({ children }: { children: ReactNode }) {
 // (react-refresh flags this file for exporting a hook alongside a
 // component — standard, harmless for a context module, safe to disable.)
 // eslint-disable-next-line react-refresh/only-export-components
-export function useFilters(): FiltersContextValue {
+export const useFilters = (): FiltersContextValue => {
   const ctx = useContext(FiltersContext)
   if (!ctx) {
     throw new Error('useFilters must be used within a FiltersProvider')

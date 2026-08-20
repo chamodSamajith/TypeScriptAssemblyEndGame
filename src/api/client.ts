@@ -26,10 +26,10 @@ const http = axios.create()
 // as `unknown` inside axios by default until we assert `T` here — callers
 // that need real runtime safety (like OMDb responses) should still run the
 // result through a Zod schema rather than trusting this assertion alone.
-export async function request<T>(
+export const request = async <T,>(
   url: string,
   config?: AxiosRequestConfig,
-): Promise<T> {
+): Promise<T> => {
   try {
     const response = await http.request<T>({ url, ...config })
     return response.data

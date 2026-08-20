@@ -4,10 +4,10 @@ import { useState, type Dispatch, type SetStateAction } from 'react'
 // boolean, an object — JSON.stringify/parse handle the rest), so this one
 // hook works for the dark-mode setting here and anything else later without
 // being rewritten per value type.
-export function useLocalStorage<T>(
+export const useLocalStorage = <T,>(
   key: string,
   initialValue: T,
-): [T, Dispatch<SetStateAction<T>>] {
+): [T, Dispatch<SetStateAction<T>>] => {
   const [value, setValue] = useState<T>(() => {
     try {
       const stored = window.localStorage.getItem(key)
@@ -19,7 +19,7 @@ export function useLocalStorage<T>(
     }
   })
 
-  function setAndPersist(next: SetStateAction<T>) {
+  const setAndPersist = (next: SetStateAction<T>) => {
     setValue((prev) => {
       const resolved = next instanceof Function ? next(prev) : next
       try {

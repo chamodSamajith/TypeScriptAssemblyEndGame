@@ -6,12 +6,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 // Default prop via destructuring: callers can omit `variant`/`type` and
 // still get sensible values, same idea as default params in plain JS/TS.
-export function Button({
+export const Button = ({
   variant = 'primary',
   type = 'button',
   className = '',
   ...rest
-}: ButtonProps) {
+}: ButtonProps) => {
   return (
     <button
       type={type}

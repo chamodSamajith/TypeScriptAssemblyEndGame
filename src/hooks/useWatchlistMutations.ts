@@ -7,7 +7,7 @@ import {
 import { watchlistKeys } from './useWatchlist'
 import type { WatchlistItemUpdate } from '@/types/movie'
 
-export function useAddToWatchlist() {
+export const useAddToWatchlist = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: addToWatchlist,
@@ -25,7 +25,7 @@ interface UpdateVariables {
   patch: WatchlistItemUpdate
 }
 
-export function useUpdateWatchlistItem() {
+export const useUpdateWatchlistItem = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ id, patch }: UpdateVariables) => updateWatchlistItem(id, patch),
@@ -35,7 +35,7 @@ export function useUpdateWatchlistItem() {
   })
 }
 
-export function useRemoveFromWatchlist() {
+export const useRemoveFromWatchlist = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: removeFromWatchlist,

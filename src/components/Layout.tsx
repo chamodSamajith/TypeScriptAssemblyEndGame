@@ -11,11 +11,11 @@ interface LayoutProps {
   children: ReactNode
 }
 
-function navLinkClass({ isActive }: { isActive: boolean }): string {
+const navLinkClass = ({ isActive }: { isActive: boolean }): string => {
   return `nav-link${isActive ? ' active' : ''}`
 }
 
-export function Layout({ children }: LayoutProps) {
+export const Layout = ({ children }: LayoutProps) => {
   const { data: watchlist } = useWatchlist()
   const count = watchlist?.length ?? 0
 

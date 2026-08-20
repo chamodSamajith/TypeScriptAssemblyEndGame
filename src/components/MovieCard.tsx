@@ -8,7 +8,7 @@ interface MovieCardProps {
   onAdd: () => void
 }
 
-export function MovieCard({ movie, isInWatchlist, onAdd }: MovieCardProps) {
+export const MovieCard = ({ movie, isInWatchlist, onAdd }: MovieCardProps) => {
   return (
     <div className="card h-100">
       <Link to={`/movie/${movie.imdbID}`}>

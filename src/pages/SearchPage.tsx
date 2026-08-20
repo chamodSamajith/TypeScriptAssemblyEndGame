@@ -10,7 +10,7 @@ import { List } from '@/components/ui/List'
 import { MovieCard } from '@/components/MovieCard'
 import { useDebounce } from '@/hooks/useDebounce'
 
-export function SearchPage() {
+export const SearchPage = () => {
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebounce(query, 300)
 
@@ -25,7 +25,7 @@ export function SearchPage() {
 
   const watchlistImdbIDs = new Set((watchlist ?? []).map((item) => item.imdbID))
 
-  function handleAdd(movie: { imdbID: string; title: string; poster: string }) {
+  const handleAdd = (movie: { imdbID: string; title: string; poster: string }) => {
     addMutation.mutate({
       imdbID: movie.imdbID,
       title: movie.title,

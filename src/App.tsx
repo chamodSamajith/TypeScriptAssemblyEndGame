@@ -5,7 +5,7 @@ import { SearchPage } from '@/pages/SearchPage'
 import { MovieDetailPage } from '@/pages/MovieDetailPage'
 import { WatchlistPage } from '@/pages/WatchlistPage'
 
-function App() {
+const App = () => {
   return (
     <Layout>
       <ErrorBoundary>

@@ -12,7 +12,7 @@ const movie: Movie = {
   poster: 'N/A',
 }
 
-function renderCard(isInWatchlist: boolean, onAdd = vi.fn()) {
+const renderCard = (isInWatchlist: boolean, onAdd = vi.fn()) => {
   render(
     <MemoryRouter>
       <MovieCard movie={movie} isInWatchlist={isInWatchlist} onAdd={onAdd} />

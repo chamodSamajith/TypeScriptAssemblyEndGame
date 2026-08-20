@@ -9,13 +9,13 @@ interface ConfirmModalProps {
   onCancel: () => void
 }
 
-export function ConfirmModal({
+export const ConfirmModal = ({
   open,
   title,
   message,
   onConfirm,
   onCancel,
-}: ConfirmModalProps) {
+}: ConfirmModalProps) => {
   if (!open) return null
 
   return (

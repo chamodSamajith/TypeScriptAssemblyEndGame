@@ -7,7 +7,7 @@ import { Spinner } from '@/components/ui/Spinner'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 
-export function MovieDetailPage() {
+export const MovieDetailPage = () => {
   // useParams is generic over the expected param names, so `imdbID` below
   // is typed as `string | undefined` instead of `any`.
   const { imdbID } = useParams<{ imdbID: string }>()

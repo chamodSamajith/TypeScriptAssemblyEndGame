@@ -10,7 +10,7 @@ export const watchlistKeys = {
   all: ['watchlist'] as const,
 }
 
-export function useWatchlist() {
+export const useWatchlist = () => {
   return useQuery({
     queryKey: watchlistKeys.all,
     queryFn: getWatchlist,

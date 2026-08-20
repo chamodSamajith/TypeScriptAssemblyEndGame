@@ -16,30 +16,30 @@ if (!BASE_URL) {
   )
 }
 
-export function getWatchlist(): Promise<WatchlistItem[]> {
+export const getWatchlist = (): Promise<WatchlistItem[]> => {
   return request<WatchlistItem[]>(`${BASE_URL}/watchlist`)
 }
 
-export function addToWatchlist(
+export const addToWatchlist = (
   item: NewWatchlistItem,
-): Promise<WatchlistItem> {
+): Promise<WatchlistItem> => {
   return request<WatchlistItem>(`${BASE_URL}/watchlist`, {
     method: 'POST',
     data: item,
   })
 }
 
-export function updateWatchlistItem(
+export const updateWatchlistItem = (
   id: string,
   patch: WatchlistItemUpdate,
-): Promise<WatchlistItem> {
+): Promise<WatchlistItem> => {
   return request<WatchlistItem>(`${BASE_URL}/watchlist/${id}`, {
     method: 'PATCH',
     data: patch,
   })
 }
 
-export function removeFromWatchlist(id: string): Promise<void> {
+export const removeFromWatchlist = (id: string): Promise<void> => {
   return request<void>(`${BASE_URL}/watchlist/${id}`, {
     method: 'DELETE',
   })
